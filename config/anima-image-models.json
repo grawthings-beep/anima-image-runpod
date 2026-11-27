@@ -1320,6 +1320,18 @@
       "min_bytes": 1048576
     },
     {
+      "name": "Smile Precure Anima LoRA",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_smile_precure.safetensors",
+      "path": "models/loras/anima/Smile Precure - Anima.safetensors",
+      "headers": {
+        "Authorization": "Bearer ${HF_TOKEN}"
+      },
+      "min_bytes": 1048576
+    },
+    {
       "name": "Alice Marchen Dream Anima LoRA",
       "enabled": true,
       "required": false,

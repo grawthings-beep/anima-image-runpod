@@ -109,8 +109,8 @@ Kotobuki Hisako v2, Subaru Hoshina, Yoruichi TYBW, Arisu Terui, Emilia, Nayuta v
 Michinoku Komaro v2, Lillie, Momo, Elesa, Serena, Chisato, Takina, Marin, Marin Cosplay, Penkun,
 Ram, Sajuna, Eris S3, Marian Queen, Marian Last Affection 2, Marian Queen 2, Marian Queen 3,
 Scarlet Goddeath, Kisaki, Lion Alleyway, Sora Spring Flight, Alice ZZZ, Remielle, Fionie,
-Miyabi, Sylphie S3, Alice Marchen Dream, Snow White 2, Cure White Honoka, Qwen Image Union Control, Anima Turbo,
-Skin Texture Detail, Pixel Art v2.1, Pixel Art r9e3 c4, 3DCGstyle DAAAA,
+Miyabi, Sylphie S3, Alice Marchen Dream, Snow White 2, Cure White Honoka, Smile Precure,
+Qwen Image Union Control, Anima Turbo, Skin Texture Detail, Pixel Art v2.1, Pixel Art r9e3 c4, 3DCGstyle DAAAA,
 Flat Color v3, NTRMix Style b1 v1, Xipa Early 2026 AnimaB v01-1, and Anima LLLite Regional ControlNet exp v3.
 The remaining non-NIKKE character, style, and pose LoRAs stay in the bundled
 on-demand catalog.
@@ -218,6 +218,7 @@ Startup downloads:
 /workspace/comfyui/models/loras/anima/Alice ZZZ - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Alice Marchen Dream - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Cure White Honoka - Anima.safetensors
+/workspace/comfyui/models/loras/anima/Smile Precure - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Remielle - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Fionie - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Miyabi - Anima.safetensors
