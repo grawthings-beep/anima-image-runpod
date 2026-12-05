@@ -1,0 +1,81 @@
+diff --git a/js/popup.js b/js/popup.js
+index 24fa05f..0df0ca5 100644
+--- a/js/popup.js
++++ b/js/popup.js
+@@ -5,6 +5,7 @@ import { mask_editor_listen_for_cancel, mask_editor_showing, hide_mask_editor, p
+ import { Log } from "./log.js";
+ import { create, sound_maker, remove_image_previews} from "./utils.js";
+ import { FloatingWindow } from "./floating_window.js";
++import { NikkeReview } from "./nikke/nikke-review.mjs";
+ 
+ //const EXTENSION_NODES = ["Image Filter", "Text Image Filter", "Mask Image Filter", "Text Image Filter with Extras",]
+ const POPUP_NODES = ["Image Filter", "Text Image Filter", "Text Image Filter with Extras",]
+@@ -92,6 +93,7 @@ class Popup extends HTMLElement {
+         })
+ 
+         this.picked = new Set()
++        this.nikke = new NikkeReview(this)
+     
+         document.addEventListener("keydown", this.on_key_down.bind(this))
+         document.addEventListener("keypress", this.on_key_press.bind(this))
+@@ -173,6 +175,7 @@ class Popup extends HTMLElement {
+ 
+         this.toggle_button.innerText = this.hidden_by_toggle ? "Show" : "Hide"
+         this.visible(this.toggle_button, (state==State.FILTER || state==State.ZOOMED || state==State.TEXT))
++        this.nikke.sync()
+     }
+ 
+     _send_response(msg={}, keep_open=false) {
+@@ -201,7 +204,7 @@ class Popup extends HTMLElement {
+             }
+ 
+             if (this.state==State.FILTER || this.state==State.ZOOMED) {
+-                msg.selection = Array.from(this.picked)
++                msg.selection = this.nikke.state?.indexes() ?? Array.from(this.picked)
+             }
+             
+             if (this.state==State.TEXT) {
+@@ -238,6 +241,7 @@ class Popup extends HTMLElement {
+     request_reset() { this._send_response({special:REQUEST_RESHOW}, true) }
+ 
+     close() { 
++        this.nikke.end()
+         if (this.state==State.MASK) {
+             press_maskeditor_cancel()
+         }
+@@ -259,7 +263,7 @@ class Popup extends HTMLElement {
+     }
+ 
+     autosend() {
+-        return (app.ui.settings.getSettingValue("Image Filter.Actions.Autosend Identical") && this.allsame)
++        return !this.nikke.enabled && (app.ui.settings.getSettingValue("Image Filter.Actions.Autosend Identical") && this.allsame)
+     }
+ 
+     on_new_node(nd) {
+@@ -475,6 +479,7 @@ class Popup extends HTMLElement {
+             if (detail.mask_urls && this.video_frames==1) { create('img', null, this.overlaygrid, {src:get_full_url(detail.mask_urls[i])}) }
+         })
+ 
++        this.nikke.start(this.n_images)
+         this.layout()
+ 
+         if (this.video_frames>1) {
+@@ -621,6 +626,10 @@ class Popup extends HTMLElement {
+     }
+ 
+     select_unselect(n) {
++        if (this.nikke.state) {
++            this.nikke.state.toggle(n)
++            return this.redraw()
++        }
+         if (n<0 || n>this.n_images) return
+         const s = `${n}`
+ 
+@@ -729,6 +738,7 @@ class Popup extends HTMLElement {
+             if (c == this.mouse_is_over) c.classList.add('hover')
+             else c.classList.remove('hover')
+         }) 
++        this.nikke.sync()
+     }
+ 
+ }

@@ -24,13 +24,14 @@ def build():
     small = g.add("ImageScaleBy", "一覧用サムネイルのみ縮小", ["area", 0.5],
                   [("image", "IMAGE")], [("IMAGE", "IMAGE")])
     batch = g.add("Batch from Image List", "候補をひとつの一覧に", [], [("images", "IMAGE")], [("image", "IMAGE")])
-    gallery = g.add("Image Filter", "候補一覧: 採用する画像を選んで Send",
+    gallery = g.add("Image Filter", "候補一覧: 不採用 / 採用を選ぶ",
                     # Frontend widget order is required first (including hidden graph_id), then optional.
-                    [900, "send none", graph_id, "採用する候補を選んで Send / 全て見送るなら Cancel",
+                    [900, "send none", graph_id, "候補を確認して仕上げる枚数を確定",
                      "", "", "", 0, "", 1, "ding.mp3"],
                     [("images", "IMAGE"), ("latents", "LATENT"), ("masks", "MASK")],
                     [("images", "IMAGE"), ("latents", "LATENT"), ("masks", "MASK"),
                      ("extra1", "STRING"), ("extra2", "STRING"), ("extra3", "STRING"), ("indexes", "STRING")])
+    g.node(gallery)["properties"]["anima_candidate_review"] = True
     pick = g.add("AnimaReviewSelection", "採用した元latent・プロンプト・seed", [],
                  [(k, v[0]) for k, v in review.AnimaReviewSelection.INPUT_TYPES()["required"].items()],
                  zip(review.AnimaReviewSelection.RETURN_NAMES, review.AnimaReviewSelection.RETURN_TYPES))

@@ -75,4 +75,5 @@ class CandidateReviewTests(unittest.TestCase):
             if n["type"] in ("UNETLoader", "KSampler", "LatentUpscaleBy", "AnimaAppLoRA", "AnimaAppResolution"):
                 self.assertEqual(nodes[n["id"]]["widgets_values"], n["widgets_values"])
         self.assertEqual(nodes[gallery]["widgets_values"][1], "send none")
+        self.assertTrue(nodes[gallery]["properties"]["anima_candidate_review"])
         self.assertFalse(graph["extra"]["linearMode"])

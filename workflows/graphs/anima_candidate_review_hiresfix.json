@@ -1166,7 +1166,7 @@
     {
       "id": 25,
       "type": "Image Filter",
-      "title": "候補一覧: 採用する画像を選んで Send",
+      "title": "候補一覧: 不採用 / 採用を選ぶ",
       "pos": [
         1920,
         455
@@ -1242,13 +1242,14 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "Image Filter"
+        "Node name for S&R": "Image Filter",
+        "anima_candidate_review": true
       },
       "widgets_values": [
         900,
         "send none",
         "cad837aa-b2fa-52b8-967f-282ba765dead",
-        "採用する候補を選んで Send / 全て見送るなら Cancel",
+        "候補を確認して仕上げる枚数を確定",
         "",
         "",
         "",

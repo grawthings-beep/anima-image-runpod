@@ -53,6 +53,10 @@ RUN git init /opt/runpod-anima-image/vendor/cg-image-filter \
     && git -C /opt/runpod-anima-image/vendor/cg-image-filter remote add origin https://github.com/chrisgoringe/cg-image-filter.git \
     && git -C /opt/runpod-anima-image/vendor/cg-image-filter fetch --depth 1 origin "${IMAGE_FILTER_REV}" \
     && git -C /opt/runpod-anima-image/vendor/cg-image-filter checkout --detach FETCH_HEAD
+COPY integrations/cg-image-filter/ /tmp/nikke-review/
+RUN git -C /opt/runpod-anima-image/vendor/cg-image-filter apply --index /tmp/nikke-review/popup.patch \
+    && install -d /opt/runpod-anima-image/vendor/cg-image-filter/js/nikke \
+    && install -m 0644 /tmp/nikke-review/nikke-review.mjs /tmp/nikke-review/nikke-review.css /opt/runpod-anima-image/vendor/cg-image-filter/js/nikke/
 
 # Keep the tested frontend for the graph and mask editors.
 ARG COMFYUI_FRONTEND_VERSION=1.54.8

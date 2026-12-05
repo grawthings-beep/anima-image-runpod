@@ -1,0 +1,29 @@
+.nikke-modes { display: none; }
+.cg_popup.nikke-review .grid {
+    width: 96%; left: 2%; top: 8px; height: calc(100% - 126px - env(safe-area-inset-bottom));
+}
+.cg_popup.nikke-review .overlaygrid { opacity: 1; }
+.nikke-review .nikke-badge:not(:empty) {
+    width: 2em !important; height: 2em; line-height: 2em; text-align: center;
+    border-radius: 50%; color: white; font: bold 20px/2 system-ui; background: #a43245;
+}
+.nikke-review[data-mode="accept"] .nikke-badge:not(:empty) { background: #226c54; }
+.cg_popup.nikke-review[data-mode="reject"] .grid img.selected { border: 1px solid white; padding: 4px; }
+.cg_popup.nikke-review[data-mode="reject"] .grid img:not(.selected) { opacity: 0.5; }
+.cg_popup.nikke-review .zoomed { height: calc(100% - 116px - env(safe-area-inset-bottom)); }
+.cgfloat.nikke-review-bar {
+    position: fixed; left: 0 !important; right: 0; top: auto !important; bottom: 0;
+    width: auto; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); background: #222428;
+}
+.nikke-review-bar .cgfloat_header, .nikke-review-bar .row:not(.buttons),
+.nikke-review-bar .buttons button:last-child:nth-child(3) { display: none; }
+.nikke-review-bar .cgfloat_body { min-width: 0; }
+.nikke-review-bar .nikke-modes, .nikke-review-bar .row.buttons:not(.hidden) {
+    display: flex; justify-content: center; gap: 4px; border: none;
+}
+.nikke-review-bar button {
+    margin: 2px; min-height: 40px; border: 1px solid #74787d; border-radius: 4px;
+    padding: 4px 12px; background: #24262b; color: white; cursor: pointer;
+}
+.nikke-review-bar button[aria-pressed="true"] { background: #3a565e; border-color: #93c8bb; }
+.nikke-review-bar .buttons button:first-child { background: #daeee7; color: #15382c; }

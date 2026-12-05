@@ -7,3 +7,4 @@
 Dockerfile text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+integrations/cg-image-filter/*.patch text eol=lf -whitespace
