@@ -139,7 +139,10 @@ class RegionalGraphTests(unittest.TestCase):
         active = [line for line in requirements.splitlines() if line and not line.startswith("#")]
         self.assertFalse(any("sam2" in line or "onnxruntime" in line or "mediapipe" in line for line in active))
         startup = (ROOT / "scripts/start.sh").read_text()
-        self.assertLess(startup.index("scripts/install_graph_workflows.py"), startup.index('if [[ "${INSTALL_ANIMA_APPS:-1}"'))
+        self.assertIn("scripts/install_graph_workflows.py", startup)
+        self.assertIn("scripts/retire_apps.py", startup)
+        self.assertNotIn("scripts/install_apps.py", startup)
+        self.assertNotIn("INSTALL_ANIMA_APPS", startup)
         self.assertIn('INSTALL_ANIMA_REGIONAL_GRAPH:-1', startup)
 
 

@@ -47,7 +47,7 @@ RUN git init /opt/runpod-anima-image/vendor/ComfyUI-ppm \
     && git -C /opt/runpod-anima-image/vendor/ComfyUI-Impact-Pack checkout --detach FETCH_HEAD
 RUN python3 /opt/runpod-anima-image/scripts/install_regional_dependencies.py
 
-# App Builder and its mobile/mask editor interface use this tested stable UI.
+# Keep the tested frontend for the graph and mask editors.
 ARG COMFYUI_FRONTEND_VERSION=1.54.8
 RUN python3 -m pip install --no-cache-dir "comfyui-frontend-package==${COMFYUI_FRONTEND_VERSION}"
 RUN python3 /opt/runpod-anima-image/scripts/check_regional_runtime.py

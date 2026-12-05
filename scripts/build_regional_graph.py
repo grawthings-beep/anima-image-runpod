@@ -7,7 +7,7 @@ import uuid
 
 from PIL import Image, ImageDraw
 
-from build_app_workflows import Graph, add_negpip
+from build_negpip_graphs import Graph, add_negpip
 
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = "anima_lllite_regional_ppm.json"

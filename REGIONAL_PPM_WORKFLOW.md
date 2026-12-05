@@ -5,7 +5,7 @@
 **App Modeではない、ノードを配線した通常グラフです。**
 [紹介記事](https://note.com/shizunori/n/n596ae5242609)と同じ、色マップ・KJNodesの色抽出・
 PPMのAttention Couple・Anima LLLiteを使用します。LoRA hooksによる代用ではありません。
-既存の一括生成・高解像度化・インペイント・Apps 01〜07は残しています。
+一括生成・高解像度化・インペイントの通常グラフはそのまま使えます。
 
 ## 配線
 
@@ -37,7 +37,7 @@ MODEL/CLIP両方の出力を使います。比較方法と検証範囲は[NEGPIP
 起動時に通常のワークフロー一覧直下へ `anima_lllite_regional_ppm.json` が入ります。
 `Anima Apps` フォルダーではありません。初期色マップもinputへ配置します。
 
-`INSTALL_ANIMA_REGIONAL_GRAPH=1` が既定値。`INSTALL_ANIMA_APPS=0` でもこのグラフは導入されます。
+`INSTALL_ANIMA_REGIONAL_GRAPH=1` が既定値です。
 既存Podの単なる再起動ではコンテナの中身は更新されません。
 
 固定した以下の公式ノードをイメージへ同梱します。Pod起動時のpip installは不要です。
@@ -109,7 +109,7 @@ Global maskの値を下げると、色領域内の個別プロンプトの比率
 **PPMは領域別LoRAローダーではありません。** 標準LoRAローダーへキャラLoRAを追加すると
 重みはモデル全体に適用され、トリガーを地域プロンプトへ分けてもLoRAの完全隔離にはなりません。
 髪・衣装の分離、接触部の自然さ、単体生成との質感一致は保証できません。
-App 07のLoRA hooks版とは別方式として比較してください。
+通常のLoRA hooks版とは別方式です。
 
 ## 検証範囲
 

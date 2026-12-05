@@ -209,4 +209,3 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "AnimaAppRegionPreset": "領域配置",
     "AnimaAppRegionalMap": "LLLite色マップ・領域マスク",
 }
-WEB_DIRECTORY = "./web"

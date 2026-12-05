@@ -75,10 +75,5 @@ Use RunPod Connect port `8188`.
 
 The first boot downloads the model files. Later boots reuse `/workspace/comfyui/models`.
 
-## App Mode (PC / iPhone)
-
-Use the updated container image and restart ComfyUI. Open Connect > 8188,
-then select an app in the workflow tabs/list or Workflows > Anima Apps.
-Every bundled app opens in App Mode by default.
-Use the same HTTPS Connect URL in Safari on iPhone; GPU work stays on the Pod.
-See [APP_MODE.md](APP_MODE.md) for the six apps and migration details.
+Open **Workflows** and choose `anima_negpip_latent_2pass.json` for the batch
+two-pass graph. No App Mode setup is needed.

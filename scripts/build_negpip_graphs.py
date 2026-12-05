@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ordinary editor JSON with native App Builder bindings."""
+"""Build the single-image and batch NegPiP node graphs."""
 
 import copy
 import json
@@ -8,7 +8,6 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "workflows" / "source"
-DEST = ROOT / "workflows" / "apps"
 NAMESPACE = uuid.UUID("7851bc10-64be-4b61-a140-551dad6129de")
 LORA_DEFAULTS = (
     ("anima-turbo-lora-v0.2.safetensors", 0.6),
@@ -21,7 +20,6 @@ class Graph:
     def __init__(self, source=None):
         self.w = copy.deepcopy(source) if source else {"nodes": [], "links": [], "groups": [], "config": {}, "extra": {}, "version": 0.4}
         self.w["extra"] = {}
-        self.inputs = []
         self.w["nodes"] = [n for n in self.w["nodes"] if n["type"] not in ("MarkdownNote", "Note")]
 
     def node(self, node_id):
@@ -67,12 +65,7 @@ class Graph:
             n["mode"] = 0
 
     def expose(self, node_id, name, label, description="", height=None):
-        config = {"description": description} if description else {}
-        if height:
-            config["height"] = height
-        self.inputs.append((node_id, name, label, config))
-        # Frontend 1.54 persists display labels on the widget's input slot;
-        # the second linearData tuple item alone does not render a label.
+        # Preserve the widget slots and labels used by the ordinary graphs.
         n = self.node(node_id)
         slot = next((item for item in n.get("inputs", []) if item["name"] == name), None)
         if slot is None:
@@ -94,25 +87,15 @@ class Graph:
             for i, input_ in enumerate(n.get("inputs", [])):
                 input_["link"] = next((link[0] for link in self.w["links"] if link[3:5] == [n["id"], i]), None)
 
-    def finish(self, filename, outputs):
+    def finish(self):
         negpip = add_negpip(self)
-        if not any(item[:2] == (negpip, "enabled") for item in self.inputs):
-            self.expose(negpip, "enabled", "NegPiP", "ONで正プロンプト内の負の重みを使用。例: (text:-0.5), (watermark:-0.5)。通常ネガティブ欄とは別です。")
-        filename = filename.removesuffix(".json") + ".app.json"
+        self.expose(negpip, "enabled", "NegPiP")
         self.rebuild()
-        graph_id = str(uuid.uuid5(NAMESPACE, filename))
-        self.w["id"] = graph_id
         self.w["revision"] = 0
         self.w["last_node_id"] = max(n["id"] for n in self.w["nodes"])
         self.w["last_link_id"] = max((link[0] for link in self.w["links"]), default=0)
-        self.w["extra"] = {"linearMode": True, "linearData": {
-            "inputs": [[f"{graph_id}:{node_id}:{name}", label, config] for node_id, name, label, config in self.inputs],
-            "outputs": [str(x) for x in outputs]}, "frontendVersion": "1.54.8"}
-        # Arrange the editable graph as well as its app interface.
-        for i, n in enumerate(self.w["nodes"]):
-            n["pos"] = [(i % 5) * 380, (i // 5) * 340]
-            n["order"] = i
-        (DEST / filename).write_text(json.dumps(self.w, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        for i, node in enumerate(self.w["nodes"]):
+            node["order"] = i
 
 
 def load(name):
@@ -138,7 +121,7 @@ def add_negpip(g):
 
 
 def save_ordinary_negpip(g, filename):
-    """Reuse the app's settings/links, with no App Mode and a readable DAG layout."""
+    """Save the regular graph with its widget values and a readable DAG layout."""
     workflow = copy.deepcopy(g.w)
     workflow.update(id=str(uuid.uuid5(NAMESPACE, filename)), groups=[])
     workflow["extra"] = {"linearMode": False, "frontendVersion": "1.54.8"}
@@ -230,8 +213,6 @@ def prompts(g, positive, negative):
 
 
 def build():
-    DEST.mkdir(parents=True, exist_ok=True)
-    # Every app starts with the same editable Turbo / character / Skin slots.
     g = Graph(load("anima_basic.json"))
     g.keep_ancestors([9])
     g.node(9)["type"] = "SaveImage"
@@ -243,7 +224,7 @@ def build():
     resolution(g, 6)
     loras(g, 1, [7])
     sampler(g, 7, "生成", ("res_multistep", "sgm_uniform"))
-    g.finish("01_通常生成.json", [9])
+    g.finish()
     save_ordinary_negpip(g, "anima_negpip_basic.json")
 
     g = Graph(load("anima_hiresfix_latent_2pass.json"))
@@ -264,85 +245,8 @@ def build():
     save = g.add("SaveImage", "生成画像", ["Anima_App/queue"], (("images", "IMAGE"),))
     g.connect(12, 0, save, "images")
     g.connect(15, 3, save, "filename_prefix", "STRING", True)
-    g.finish("02_プロンプト一括_latent高解像度.json", [save])
+    g.finish()
     save_ordinary_negpip(g, "anima_negpip_latent_2pass.json")
-
-    g = Graph(load("anima_two_character_hooks_hiresfix.json"))
-    g.expose(4, "value", "共通プロンプト", height=160)
-    g.expose(5, "value", "共通ネガティブ", "CFGが1の場合、通常ネガティブは効きません。", 100)
-    models(g)
-    resolution(g, 6)
-    loras(g, 1, [54, 61], existing={0: 8, 2: 9})
-    preset = g.add("AnimaAppRegionPreset", "領域配置", ["A・B 左右", 4, 4], outputs=(("layout", "STRING"),))
-    g.connect(preset, 0, 6, "layout", "STRING", True)
-    for field, label in (("preset", "領域配置"), ("overlap_percent", "領域の重なり（%）"), ("feather_percent", "境界のぼかし（%）")):
-        g.expose(preset, field, label)
-    for node_id, letter in ((10, "A"), (30, "B"), (40, "C"), (41, "D")):
-        for field, title in (("lora_name", "LoRA"), ("strength", "LoRA強度"), ("positive", "プロンプト"), ("negative", "ネガティブ")):
-            g.expose(node_id, field, f"{letter} {title}", "使う領域だけ入力してください。", 100 if field in ("positive", "negative") else None)
-    sampler(g, 54, "初回")
-    sampler(g, 61, "高解像度化", steps=8)
-    g.expose(57, "scale_by", "latent拡大倍率")
-    g.finish("03_領域別LoRA_A-D_実験的.json", [56, 63])
-
-    # Separate experimental app: the existing six apps keep their graphs/defaults.
-    regional = Graph(g.w)
-    regional.inputs = [copy.deepcopy(item) for item in g.inputs
-                       if not (item[0] == preset and item[1] in ("overlap_percent", "feather_percent"))]
-    regional.node(preset)["widgets_values"][1:] = [0, 0]
-    color_map = regional.add("AnimaAppRegionalMap", "色マップ A赤・B青・C緑・D黄", ["(layout)", 2],
-                             tuple((f"mask_{letter}", "MASK") for letter in "ABCD"),
-                             (("color_map", "IMAGE"),) + tuple((f"mask_{letter}", "MASK") for letter in "ABCD"))
-    for index, character in enumerate((10, 30, 40, 41)):
-        regional.connect(6, index, color_map, f"mask_{'ABCD'[index]}")
-        regional.connect(color_map, index + 1, character, "mask")
-    regional.expose(color_map, "image", "色マップ（(layout)で配置プリセット）")
-    regional.expose(color_map, "feather_percent", "プロンプト境界のぼかし（%）")
-    preview = regional.add("PreviewImage", "制御色マップ", [], (("images", "IMAGE"),))
-    regional.connect(color_map, 0, preview, "images")
-    for sampler_id, label, strength, end in ((54, "初回", 0.6, 0.65), (61, "高解像度化", 0.25, 1.0)):
-        input_ = next(item for item in regional.node(sampler_id)["inputs"] if item["name"] == "model")
-        source = next(link[1] for link in regional.w["links"] if link[0] == input_["link"])
-        control = regional.add("AnimaLLLiteApply_sdscripts", f"{label} LLLite Regional",
-                               ["anima-lllite-regional-exp-v3.safetensors", strength, 0.0, end, True],
-                               (("model", "MODEL"), ("image", "IMAGE")), (("MODEL", "MODEL"),))
-        regional.connect(source, 0, control, "model")
-        regional.connect(color_map, 0, control, "image")
-        regional.connect(control, 0, sampler_id, "model")
-        for field, title in (("strength", "強度"), ("start_percent", "開始"), ("end_percent", "終了")):
-            regional.expose(control, field, f"{label} ControlNet {title}")
-    regional.node(63)["widgets_values"] = ["Anima_App/lllite_regional"]
-    regional.finish("07_LLLite領域制御_実験的.json", [preview, 56, 63])
-
-    original = load("anima_two_character_inpaint_hiresfix.json")
-    for filename, output, prompt_id, sampler_ids, load_id, character in (
-        ("04_2人描き直し_1構図.json", 16, 10, [14], None, None),
-        ("05_2人描き直し_2人物A.json", 35, 11, [20], 17, 6),
-        ("06_2人描き直し_3人物Bと高解像度.json", 29, 34, [43, 27], 36, 7),
-    ):
-        g = Graph(original)
-        g.keep_ancestors([output])
-        if load_id:
-            g.node(load_id)["widgets_values"] = ["", "image"]
-            g.expose(load_id, "image", "前段階の画像・マスク", "前段階のPNGをアップロードし、画像欄のマスク編集ボタンで今回の人物だけ塗ります。")
-        prompts(g, prompt_id, 12)
-        models(g)
-        if not load_id:
-            resolution(g, 13)
-        elif output == 29:
-            resolution(g, 25, long_edge=1536)
-            g.node(25)["widgets_values"][3] = "center"
-        existing = {0: 5}
-        if character:
-            existing[1] = character
-        loras(g, 2, sampler_ids[:1] if character else sampler_ids,
-              existing=existing, character=bool(character),
-              shared_targets=sampler_ids[1:] if character else ())
-        for i, node_id in enumerate(sampler_ids):
-            sampler(g, node_id, "高解像度化" if i else "生成", steps=8 if i else 18)
-        if output == 29:
-            g.expose(23, "model_name", "拡大モデル")
-        g.finish(filename, [output])
 
 
 if __name__ == "__main__":

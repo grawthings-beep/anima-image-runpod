@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-from test_apps import ROOT, controls, installer, module
+from test_apps import ROOT, controls, installer
 
 
 class RegionalLLLiteTests(unittest.TestCase):
@@ -89,32 +89,6 @@ class RegionalLLLiteTests(unittest.TestCase):
             self.assertEqual(node.IS_CHANGED("(layout)"), "layout")
             self.assertEqual(node.IS_CHANGED("map.png"), "file-content-hash")
 
-    def test_both_passes_use_control_and_same_masks_keep_hook_conditioning(self):
-        workflow = json.loads(next((ROOT / "workflows/apps").glob("07_*.app.json")).read_text(encoding="utf-8"))
-        nodes = {n["id"]: n for n in workflow["nodes"]}
-        links = {link[0]: link for link in workflow["links"]}
-
-        def source(node, field):
-            slot = next(item for item in node["inputs"] if item["name"] == field)
-            link = links[slot["link"]]
-            return nodes[link[1]], link[2]
-
-        color = next(n for n in nodes.values() if n["type"] == "AnimaAppRegionalMap")
-        for index, char in enumerate((10, 30, 40, 41)):
-            origin, slot = source(nodes[char], "mask")
-            self.assertEqual((origin["id"], slot), (color["id"], index + 1))
-            self.assertEqual(nodes[char]["type"], "AnimaRegionalCharacter")
-        for sampler in (54, 61):
-            control, _ = source(nodes[sampler], "model")
-            self.assertEqual(control["type"], "AnimaLLLiteApply_sdscripts")
-            self.assertEqual(source(control, "image")[0]["id"], color["id"])
-            self.assertEqual(source(control, "model")[0]["type"], "AnimaAppLoRA")
-            self.assertTrue(control["widgets_values"][-1])
-        highres_control = source(nodes[61], "model")[0]
-        self.assertEqual(highres_control["widgets_values"][2:4], [0.0, 1.0])
-        self.assertIn(color["id"], {int(item[0].split(":")[1]) for item in workflow["extra"]["linearData"]["inputs"]})
-        self.assertNotIn("AnimaLLLiteApply", {n["type"] for n in nodes.values()})
-
     def test_public_controlnet_is_pinned_hashed_and_not_a_character_lora(self):
         manifest = json.loads((ROOT / "config/anima-image-models.json").read_text())
         matches = [m for m in manifest["models"] if "anima-lllite-regional-exp-v3.safetensors" in m["path"]]
@@ -132,7 +106,6 @@ class RegionalLLLiteTests(unittest.TestCase):
     def test_pinned_vendor_install_keeps_git_metadata_out_of_comfyui(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / "workflows/apps").mkdir(parents=True)
             (root / "custom_nodes/ComfyUI-AnimaApp").mkdir(parents=True)
             (root / "custom_nodes/ComfyUI-AnimaNegPip").mkdir(parents=True)
             ppm = root / "vendor/ComfyUI-ppm"
@@ -147,16 +120,6 @@ class RegionalLLLiteTests(unittest.TestCase):
             self.assertTrue((dest / "__init__.py").is_file())
             self.assertTrue((dest / "LICENSE").is_file())
             self.assertFalse((dest / ".git").exists())
-
-    def test_preflight_detects_missing_lllite_weights(self):
-        checker = module("regional_preflight", ROOT / "scripts/check_apps.py")
-        with tempfile.TemporaryDirectory() as temp:
-            data = {"nodes": [{"id": 1, "type": "AnimaLLLiteApply_sdscripts",
-                               "widgets_values": ["missing.safetensors"]}],
-                    "extra": {"linearData": {"inputs": []}}}
-            (Path(temp) / "test.app.json").write_text(json.dumps(data))
-            info = {"AnimaLLLiteApply_sdscripts": {"input": {"required": {"lllite_name": [[]]}}}}
-            self.assertIn("missing.safetensors", checker.check(temp, info)[0])
 
 
 if __name__ == "__main__":

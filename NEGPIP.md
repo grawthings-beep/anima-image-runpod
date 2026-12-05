@@ -8,15 +8,13 @@ CFG 1 + Turboのまま、**正プロンプト内の負の重み**で不要な要
 - `anima_negpip_basic.json`: 通常ノード版の単体生成。
 - `anima_negpip_latent_2pass.json`: 通常ノード版の一括生成・latent高解像度化。両パスに適用。
 - `anima_lllite_regional_ppm.json`: 既存の通常ノード版に切り替えを追加。
-- Apps 01〜07: 各アプリに共通のNegPiP切り替えを追加。インペイントの仕上げも含め全パスに適用。
 
-通常ノード版の単体・一括はApps 01/02と同じ設定・配線です。App Modeは使用しません。
 従来のワークフローは削除しません。全て初期値OFFで、既存のプロンプト・CFG・steps・
 Turbo/Skinの強度・denoiseは変更していません。
 
 ## 使い方
 
-1. `Anima NegPiP (ON/OFF)` の `enabled` をONにします。App Modeでは `NegPiP` をON。
+1. `Anima NegPiP (ON/OFF)` の `enabled` をONにします。
 2. **正プロンプト**へ、例えば次を追加します。
 
 ```text
@@ -54,9 +52,8 @@ OFFは入力のMODEL/CLIPをそのまま返しますが、負の重み記法ま�
 ## 導入と既存Pod
 
 Actionsでビルド完了後の新しいコンテナイメージを使用します。
-通常ノード版は `INSTALL_ANIMA_REGIONAL_GRAPH=1`（既定値）で配置され、`INSTALL_ANIMA_APPS=0`でも使えます。
+通常ノード版は `INSTALL_ANIMA_REGIONAL_GRAPH=1`（既定値）で配置されます。
 単体・一括版の補助ノードには既存の `INSTALL_ANIMA_NODE=1` を使用します。
-Appsだけを入れる構成でも、NegPiPノードと同梱PPMは配置されます。
 編集済みの同梱ワークフローは上書きしません。新しいJSONを読み込むか、上記の配線でノードを追加してください。
 既存Podを再起動するだけでは新しいコンテナイメージの取得は保証されません。
 

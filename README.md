@@ -2,19 +2,17 @@
 
 RunPod ComfyUI template for Anima / WAI-ANIMA image generation with reusable LoRA downloads.
 
-**App Mode for PC / iPhone:** seven bundled apps expose prompts, installed
-LoRAs, aspect ratios and sampler/scheduler controls. See [APP_MODE.md](APP_MODE.md)
-for the workflow inventory, iPhone operation and rollout steps.
-
-This image includes startup/downloader scripts, seven native App Mode workflows,
-and small controls for aspect ratios, optional LoRAs, and region layouts. Large
-model files are downloaded into `/workspace/comfyui/models` at Pod startup so a
-persistent RunPod volume can reuse them.
+The NIKKE image installs regular ComfyUI node graphs only. For batch prompts
+and two-pass latent upscale, open `anima_negpip_latent_2pass.json` under Workflows.
+The seven former App Mode presets are no longer bundled or opened automatically.
+On existing volumes only byte-identical NIKKE releases in `Anima Apps/` are removed;
+edited and user-created workflows are preserved. Old `INSTALL_ANIMA_APPS=1` settings
+do not reinstall them. Models are downloaded into `/workspace/comfyui/models`.
 
 ## NegPiP at CFG 1
 
 `anima_negpip_basic.json` and `anima_negpip_latent_2pass.json` are ordinary
-node workflows, not Apps. The LLLite/PPM graph and Apps 01-07 also have an
+node workflows. These and the ordinary LLLite/PPM graph have an
 **Anima NegPiP (ON/OFF)** toggle, initially OFF. Turn it on and put negative
 weights in the **positive** prompt, e.g. `(text:-0.5), (watermark:-0.5)`.
 The normal negative field still has no effect at CFG 1. No extra model download
@@ -31,20 +29,8 @@ The four pinned node packs are bundled at image build time. See
 [REGIONAL_PPM_WORKFLOW.md](REGIONAL_PPM_WORKFLOW.md) for painting, setup and limits,
 including the article author's unpublished PreviewBridge patch.
 
-**Existing App 07, retained separately:**
-Open **Anima Apps / 07 LLLite領域制御（実験的）** to try colored layout control
-alongside the existing A-D regional LoRA hooks and latent hires pass.
-The original six apps retain their generation settings. The pinned official LLLite node is
-bundled in the image; the 51.1 MB public `anima-lllite-regional-exp-v3.safetensors`
-is downloaded to `models/controlnet/` at startup with SHA-256 verification.
-App 07 uses PPM only when NegPiP is enabled; its regional path does not use
-PPM Attention Couple, Impact Pack or KJNodes. The ordinary graph above does.
-
-`(layout)` automatically makes the control image from the region preset.
-Alternatively upload a white-background color map: A = red, B = blue,
-C = green, D = yellow. The same map supplies both the ControlNet image and
-the per-character masks. See [REGIONAL_LLLITE.md](REGIONAL_LLLITE.md) for
-settings, limitations, comparisons, and deployment checks.
+The pinned LLLite node is bundled. Its public regional weights are downloaded
+to `models/controlnet/` at startup with SHA-256 verification.
 
 ## Container Image
 
@@ -140,9 +126,9 @@ distinguished from image compatibility problems.
 
 The default startup does not install ControlNet Aux, OpenPose Editor, Easy-Use,
 or rgthree. The bundled Anima workflows use the Anima custom node, ComfyUI
-core nodes, and the pinned LLLite node for App 07, without these preprocessors.
+core nodes, and the pinned LLLite node, without these preprocessors.
 The ordinary LLLite/PPM graph additionally uses build-time bundled Impact Pack,
-KJNodes and PPM. It can be installed with App Mode disabled.
+KJNodes and PPM.
 Set `INSTALL_CONTROLNET_AUX=1` only when you need DWPose/OpenPose/depth/canny
 preprocessors, `INSTALL_OPENPOSE_EDITOR=1` only when you want the editor UI,
 and `INSTALL_EASY_USE=1` or `INSTALL_RGTHREE=1` only for your own legacy
@@ -379,16 +365,7 @@ archived outside the active workflow list at startup.
 
 The inpaint workflow builds the composition, redraws Character A inside a
 mask, then redraws Character B and finishes with AnimeSharp and a low-denoise
-pass. Its App Mode version separates these stages into apps 04, 05 and 06.
-Transfer each saved PNG to the next app and paint the next character's mask
-using the image field's Mask Editor. The final app exposes the output aspect
-ratio and size.
-
-Six native `.app.json` workflows are installed under **Anima Apps** and added
-to the workflow switcher on each device. Use the same HTTPS 8188 Connect URL
-from PC or iPhone. Build and deploy the updated container image to receive
-the frontend and app controls; starting an old Pod alone does not guarantee
-an image update. See [APP_MODE.md](APP_MODE.md) for the complete inventory.
+pass. Paint the character masks using the regular Mask Editor.
 
 The workflow uses current ComfyUI core inpaint nodes and the bundled readable
 character selector. It does not require ControlNet Aux, OpenPose, or another

@@ -218,7 +218,7 @@ PY
 
 wait_for_cuda
 
-# Keep saved App Builder configurations and settings on the persistent volume.
+# Keep saved user settings and ordinary workflows on the persistent volume.
 WORKSPACE_DIR="${WORKSPACE_DIR:-/workspace/comfyui}"
 COMFYUI_USER_DIR="${COMFYUI_USER_DIR:-${WORKSPACE_DIR}/user}"
 COMFYUI_WORKFLOW_DIR="${COMFYUI_WORKFLOW_DIR:-${COMFYUI_USER_DIR}/default/workflows}"
@@ -236,6 +236,10 @@ if [[ "${INSTALL_ANIMA_NODE:-1}" == "1" ]]; then
   fi
 
   ANIMA_WORKFLOW_SOURCE_DIR="${ANIMA_NODE_DIR}/example_workflows"
+  if [[ ! -f "${ANIMA_NODE_DIR}/__init__.py" ]]; then
+    echo "ERROR: Anima Variation Batch was not installed; check the clone error above." >&2
+    exit 2
+  fi
   if [[ -d "${ANIMA_WORKFLOW_SOURCE_DIR}" ]]; then
     mkdir -p "${COMFYUI_WORKFLOW_DIR}"
     shopt -s nullglob
@@ -243,8 +247,7 @@ if [[ "${INSTALL_ANIMA_NODE:-1}" == "1" ]]; then
     if (( ${#anima_workflow_sources[@]} > 0 )); then
       anima_workflow_count=0
       for workflow_source in "${anima_workflow_sources[@]}"; do
-        # The dedicated ESRGAN 2-pass workflow was explicitly retired.
-        if [[ "$(basename "${workflow_source}")" == "anima_hiresfix_esrgan_2pass.json" ]]; then
+        if [[ "${workflow_source}" == *.app.json || "$(basename "${workflow_source}")" == "anima_hiresfix_esrgan_2pass.json" ]]; then
           continue
         fi
         cp "${workflow_source}" "${COMFYUI_WORKFLOW_DIR}/"
@@ -355,28 +358,16 @@ if [[ "${INSTALL_ANIMA_REGIONAL_GRAPH:-1}" == "1" ]]; then
     --input-dir "${WORKSPACE_DIR}/input"
 fi
 
-if [[ "${INSTALL_ANIMA_APPS:-1}" == "1" ]]; then
-  if [[ "${INSTALL_ANIMA_NODE:-1}" != "1" ]]; then
-    echo "ERROR: Anima Apps require INSTALL_ANIMA_NODE=1 for queue and regional nodes." >&2
-    exit 2
-  fi
-  if [[ ! -f "${ANIMA_NODE_DIR}/__init__.py" ]]; then
-    echo "ERROR: Anima Variation Batch was not installed; check the clone error above." >&2
-    exit 2
-  fi
-  "${PYTHON_BIN}" /opt/runpod-anima-image/scripts/install_apps.py \
-    --source /opt/runpod-anima-image \
-    --workflow-dir "${COMFYUI_WORKFLOW_DIR}" \
-    --custom-nodes-dir "${COMFYUI_DIR}/custom_nodes" \
-    --legacy-user-dir "${COMFYUI_DIR}/user" \
-    --user-dir "${COMFYUI_USER_DIR}"
-  retired_esrgan="${COMFYUI_WORKFLOW_DIR}/anima_hiresfix_esrgan_2pass.json"
-  if [[ -f "${retired_esrgan}" ]]; then
-    archive_dir="${COMFYUI_USER_DIR}/default/retired_workflows"
-    mkdir -p "${archive_dir}"
-    mv "${retired_esrgan}" "${archive_dir}/anima_hiresfix_esrgan_2pass_$(date +%s).json"
-    echo "Archived retired ESRGAN workflow outside the active workflow list."
-  fi
+"${PYTHON_BIN}" /opt/runpod-anima-image/scripts/retire_apps.py \
+  --legacy-user-dir "${COMFYUI_DIR}/user" --user-dir "${COMFYUI_USER_DIR}" \
+  --workflow-dir "${COMFYUI_WORKFLOW_DIR}"
+
+retired_esrgan="${COMFYUI_WORKFLOW_DIR}/anima_hiresfix_esrgan_2pass.json"
+if [[ -f "${retired_esrgan}" ]]; then
+  archive_dir="${COMFYUI_USER_DIR}/default/retired_workflows"
+  mkdir -p "${archive_dir}"
+  mv "${retired_esrgan}" "${archive_dir}/anima_hiresfix_esrgan_2pass_$(date +%s).json"
+  echo "Archived retired ESRGAN workflow outside the active workflow list."
 fi
 
 write_extra_model_paths() {

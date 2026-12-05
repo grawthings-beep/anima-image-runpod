@@ -10,7 +10,7 @@ from unittest.mock import patch
 from test_apps import ROOT, module
 
 sys.path.insert(0, str(ROOT / "scripts"))
-import build_app_workflows as builder
+import build_negpip_graphs as builder
 
 controls = module("negpip_controls", ROOT / "custom_nodes/ComfyUI-AnimaNegPip/__init__.py")
 
@@ -58,8 +58,8 @@ class NegPipTests(unittest.TestCase):
                 controls.AnimaNegPipToggle().apply(types.SimpleNamespace(model=object()), clip, True)
 
     def test_all_model_passes_and_encoders_use_one_toggle(self):
-        paths = list((ROOT / "workflows/apps").glob("*.json")) + list((ROOT / "workflows/graphs").glob("*.json"))
-        self.assertEqual(len(paths), 10)
+        paths = list((ROOT / "workflows/graphs").glob("*.json"))
+        self.assertEqual(len(paths), 3)
         for path in paths:
             with self.subTest(workflow=path.name):
                 graph = json.loads(path.read_text(encoding="utf-8"))
@@ -84,9 +84,6 @@ class NegPipTests(unittest.TestCase):
                         if input_["type"] == "CLIP" and node != toggle and input_.get("link"):
                             link = next(link for link in graph["links"] if link[0] == input_["link"])
                             self.assertEqual(link[1:3], [toggle["id"], 1])
-                if graph["extra"]["linearMode"]:
-                    binding = f"{graph['id']}:{toggle['id']}:enabled"
-                    self.assertIn(binding, [i[0] for i in graph["extra"]["linearData"]["inputs"]])
 
     def test_insertion_is_idempotent_and_preserves_existing_settings(self):
         graph = builder.Graph(builder.load("anima_two_character_hooks_hiresfix.json"))
@@ -101,20 +98,14 @@ class NegPipTests(unittest.TestCase):
     def test_generators_are_reproducible(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            apps = root / "workflows/apps"
-            with patch.object(builder, "DEST", apps), patch.object(builder, "ROOT", root):
+            with patch.object(builder, "ROOT", root):
                 builder.build()
             for path in (root / "workflows").rglob("*.json"):
                 self.assertEqual(path.read_bytes(), (ROOT / path.relative_to(root)).read_bytes(), path.name)
 
-    def test_ordinary_variants_match_apps_without_app_mode_or_overlaps(self):
-        for name, pattern in (("basic", "01_*"), ("latent_2pass", "02_*")):
+    def test_ordinary_graph_layouts_do_not_overlap(self):
+        for name in ("basic", "latent_2pass"):
             graph = json.loads((ROOT / f"workflows/graphs/anima_negpip_{name}.json").read_text(encoding="utf-8"))
-            app = json.loads(next((ROOT / "workflows/apps").glob(pattern)).read_text(encoding="utf-8"))
-            self.assertFalse(graph["extra"]["linearMode"])
-            self.assertNotIn("linearData", graph["extra"])
-            self.assertEqual(graph["links"], app["links"])
-            self.assertEqual([n["widgets_values"] for n in graph["nodes"]], [n["widgets_values"] for n in app["nodes"]])
             for index, node in enumerate(graph["nodes"]):
                 x, y = node["pos"]
                 width, height = node["size"]
