@@ -23,6 +23,16 @@ def check_candidate_review(nodes):
     select = registry["AnimaReviewSelection"]()
     gallery = registry["Image Filter"]
     impl = sys.modules[gallery.__module__]
+    graph_path = Path(__file__).resolve().parents[1] / "workflows/graphs/anima_candidate_review_hiresfix.json"
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    saved, = (n for n in graph["nodes"] if n["type"] == "Image Filter")
+    schema = gallery.INPUT_TYPES()
+    widgets = [key for group in ("required", "optional") for key in schema[group]
+               if key not in ("images", "latents", "masks")]
+    values = dict(zip(widgets, saved["widgets_values"], strict=True))
+    assert values["graph_id"] == graph["id"] and values["tip"]
+    assert (values["pick_list"], values["pick_list_start"], values["video_frames"]) == ("", 0, 1)
+    assert (values["timeout"], values["ontimeout"], values["audiofile"]) == (900, "send none", "ding.mp3")
     prompts, seeds, labels, _ = plan.expand("common", "left\n\ncenter\n\nright", 1, "fixed", 10)
     images = [torch.full((1, 8, 8, 3), i / 3) for i in range(3)]
     batch, = registry["Batch from Image List"].execute(images).result

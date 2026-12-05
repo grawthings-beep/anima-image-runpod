@@ -25,8 +25,9 @@ def build():
                   [("image", "IMAGE")], [("IMAGE", "IMAGE")])
     batch = g.add("Batch from Image List", "候補をひとつの一覧に", [], [("images", "IMAGE")], [("image", "IMAGE")])
     gallery = g.add("Image Filter", "候補一覧: 採用する画像を選んで Send",
-                    [900, "send none", "採用する候補を選んで Send / 全て見送るなら Cancel",
-                     "", "", "", 0, "", 1, "ding.mp3", graph_id],
+                    # Frontend widget order is required first (including hidden graph_id), then optional.
+                    [900, "send none", graph_id, "採用する候補を選んで Send / 全て見送るなら Cancel",
+                     "", "", "", 0, "", 1, "ding.mp3"],
                     [("images", "IMAGE"), ("latents", "LATENT"), ("masks", "MASK")],
                     [("images", "IMAGE"), ("latents", "LATENT"), ("masks", "MASK"),
                      ("extra1", "STRING"), ("extra2", "STRING"), ("extra3", "STRING"), ("indexes", "STRING")])

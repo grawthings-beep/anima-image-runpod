@@ -1247,6 +1247,7 @@
       "widgets_values": [
         900,
         "send none",
+        "cad837aa-b2fa-52b8-967f-282ba765dead",
         "採用する候補を選んで Send / 全て見送るなら Cancel",
         "",
         "",
@@ -1254,8 +1255,7 @@
         0,
         "",
         1,
-        "ding.mp3",
-        "cad837aa-b2fa-52b8-967f-282ba765dead"
+        "ding.mp3"
       ]
     },
     {
