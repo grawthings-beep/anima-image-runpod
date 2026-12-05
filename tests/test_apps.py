@@ -71,7 +71,7 @@ class AppTests(unittest.TestCase):
     def test_only_ordinary_workflows_are_bundled(self):
         self.assertFalse(list((ROOT / "workflows").rglob("*.app.json")))
         graphs = list((ROOT / "workflows/graphs").glob("*.json"))
-        self.assertEqual(len(graphs), 3)
+        self.assertEqual(len(graphs), 4)
         for path in graphs:
             w = json.loads(path.read_text(encoding="utf-8"))
             self.assertFalse(w["extra"].get("linearMode"))

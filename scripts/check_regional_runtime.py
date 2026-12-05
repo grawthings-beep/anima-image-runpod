@@ -13,6 +13,42 @@ import tempfile
 from install_graph_workflows import VENDORS
 
 
+def check_candidate_review(nodes):
+    from unittest.mock import patch
+    import torch
+    from comfy.model_management import InterruptProcessingException
+
+    registry = nodes.NODE_CLASS_MAPPINGS
+    plan = registry["AnimaCandidatePlan"]()
+    select = registry["AnimaReviewSelection"]()
+    gallery = registry["Image Filter"]
+    impl = sys.modules[gallery.__module__]
+    prompts, seeds, labels, _ = plan.expand("common", "left\n\ncenter\n\nright", 1, "fixed", 10)
+    images = [torch.full((1, 8, 8, 3), i / 3) for i in range(3)]
+    batch, = registry["Batch from Image List"].execute(images).result
+    originals = [{"samples": torch.zeros(1, 4, 2, 2), "label": p} for p in prompts]
+    conditioning = [[[torch.ones(1, 1, 1), {"shot": p}]] for p in prompts]
+
+    def choose(payload, timeout, graph_id):
+        assert len(payload["urls"]) == 3 and not payload["allsame"]
+        return impl.Response(selection=["2", "0"])
+
+    with patch.object(impl, "send_and_wait", side_effect=choose):
+        result = gallery.execute(batch).result
+    assert result[6] == "2,0" and torch.equal(result[0], batch[[2, 0]])
+    latents, conds, pass2, _, _ = select.select([result[6]], originals, conditioning, seeds, labels)
+    assert latents[0] is originals[2] and latents[1] is originals[0]
+    assert conds[0] is conditioning[2] and conds[1] is conditioning[0] and pass2 == [15, 11]
+    for response in (impl.Response(selection=[]), impl.TimeoutResponse()):
+        with patch.object(impl, "send_and_wait", return_value=response):
+            try:
+                gallery.execute(batch, ontimeout="send none")
+            except InterruptProcessingException:
+                continue
+            raise AssertionError("An empty or timed-out gallery must interrupt before pass 2")
+    print("Candidate review CPU test passed: real thumbnails, selected original latents/seeds, cancel and timeout.")
+
+
 def check_anima_attention(nodes):
     import torch
     from comfy.model_base import Anima
@@ -175,6 +211,8 @@ def main():
             if not await nodes.load_custom_node(str(vendor_root / name)):
                 raise RuntimeError(f"Cannot import regional node pack: {name}")
         await nodes.load_custom_node(str(root / "custom_nodes/ComfyUI-AnimaNegPip"))
+        assert await nodes.load_custom_node(str(root / "custom_nodes/ComfyUI-AnimaReview"))
+        check_candidate_review(nodes)
         graph = json.loads((root / "workflows/graphs/anima_lllite_regional_ppm.json").read_text())
         for node in graph["nodes"]:
             cls = nodes.NODE_CLASS_MAPPINGS[node["type"]]

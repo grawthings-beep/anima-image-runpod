@@ -115,6 +115,8 @@ class RegionalGraphTests(unittest.TestCase):
             self.assertFalse((output / "Anima Apps").exists())
             self.assertTrue((nodes / "ComfyUI-AnimaNegPip/__init__.py").is_file())
             self.assertTrue((nodes / "ComfyUI-AnimaApp/__init__.py").is_file())
+            self.assertTrue((nodes / "ComfyUI-AnimaReview/__init__.py").is_file())
+            self.assertTrue((output / "anima_candidate_review_hiresfix.json").is_file())
             graph = output / builder.FILENAME
             self.assertEqual(graph.read_bytes(), (source / "workflows/graphs" / builder.FILENAME).read_bytes())
             for name in installer.VENDORS:

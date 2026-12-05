@@ -1,0 +1,1726 @@
+{
+  "id": "cad837aa-b2fa-52b8-967f-282ba765dead",
+  "revision": 0,
+  "last_node_id": 26,
+  "last_link_id": 53,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        30,
+        110
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null,
+          "label": "モデル"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "waiANIMA_v10Base10.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        30,
+        315
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        30,
+        510
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8,
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1450,
+        110
+      ],
+      "size": [
+        345,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 32
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4,
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, score_8, highres, safe, 1girl, original character, long dark hair, blue eyes, casual outfit, detailed background"
+      ],
+      "title": "候補別 positive",
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        930,
+        625
+      ],
+      "size": [
+        455,
+        220
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 33
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null,
+          "label": "ネガティブプロンプト"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5,
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, bad anatomy, bad hands, extra fingers, deformed hands, text, watermark, signature, logo"
+      ],
+      "title": "共通 negative",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 6,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1450,
+        355
+      ],
+      "size": [
+        345,
+        140
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 23,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 24,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": 53,
+          "widget": {
+            "name": "batch_size"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1216,
+        1
+      ],
+      "title": "1パス目のサイズ (解像度ノードで指定)"
+    },
+    {
+      "id": 7,
+      "type": "KSampler",
+      "pos": [
+        1450,
+        560
+      ],
+      "size": [
+        345,
+        320
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 28
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 6
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 38
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null,
+          "label": "初回 サンプラー"
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null,
+          "label": "初回 スケジューラー"
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null,
+          "label": "初回 ステップ"
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null,
+          "label": "初回 CFG"
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null,
+          "label": "初回 ノイズ除去強度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7,
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        566871253377100,
+        "fixed",
+        18,
+        1,
+        "er_sde",
+        "simple",
+        1
+      ],
+      "title": "KSampler 1st pass"
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        1450,
+        945
+      ],
+      "size": [
+        345,
+        100
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "Decode 1st pass"
+    },
+    {
+      "id": 10,
+      "type": "LatentUpscaleBy",
+      "pos": [
+        2440,
+        110
+      ],
+      "size": [
+        365,
+        125
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 47
+        },
+        {
+          "name": "scale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_by"
+          },
+          "link": null,
+          "label": "latent拡大倍率"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LatentUpscaleBy"
+      },
+      "widgets_values": [
+        "bislerp",
+        1.5
+      ],
+      "title": "Latent upscale 1.5x"
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        2440,
+        300
+      ],
+      "size": [
+        365,
+        320
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 29
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 48
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 14
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 49
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null,
+          "label": "高解像度化 サンプラー"
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null,
+          "label": "高解像度化 スケジューラー"
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null,
+          "label": "高解像度化 ステップ"
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null,
+          "label": "高解像度化 CFG"
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null,
+          "label": "高解像度化 ノイズ除去強度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        566871253377101,
+        "fixed",
+        8,
+        1,
+        "er_sde",
+        "simple",
+        0.55
+      ],
+      "title": "KSampler 2nd pass (denoise 0.55)"
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        2440,
+        685
+      ],
+      "size": [
+        365,
+        100
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17,
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "Decode final"
+    },
+    {
+      "id": 13,
+      "type": "AnimaSaveQueueZip",
+      "pos": [
+        2870,
+        575
+      ],
+      "size": [
+        400,
+        165
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "file_stems",
+          "type": "STRING",
+          "link": 50
+        },
+        {
+          "name": "archive_name",
+          "type": "STRING",
+          "link": 51
+        },
+        {
+          "name": "auto_download",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_download"
+          },
+          "link": null,
+          "label": "ZIP自動ダウンロード"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-AnimaVariationBatch",
+        "Node name for S&R": "AnimaSaveQueueZip"
+      },
+      "widgets_values": [
+        false
+      ],
+      "title": "選択した仕上がり ZIP",
+      "color": "#243",
+      "bgcolor": "#365"
+    },
+    {
+      "id": 16,
+      "type": "AnimaAppResolution",
+      "title": "縦横比・解像度",
+      "pos": [
+        450,
+        710
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null,
+          "label": "縦横比"
+        },
+        {
+          "name": "long_edge",
+          "type": "INT",
+          "widget": {
+            "name": "long_edge"
+          },
+          "link": null,
+          "label": "長辺（px）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            23
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            24
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaAppResolution"
+      },
+      "widgets_values": [
+        "3:4 縦",
+        1536
+      ]
+    },
+    {
+      "id": 17,
+      "type": "AnimaAppLoRA",
+      "title": "LoRA 1",
+      "pos": [
+        450,
+        110
+      ],
+      "size": [
+        360,
+        135
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 34
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null,
+          "label": "LoRA 1"
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null,
+          "label": "LoRA 1 強度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaAppLoRA"
+      },
+      "widgets_values": [
+        "anima-turbo-lora-v0.2.safetensors",
+        0.6
+      ]
+    },
+    {
+      "id": 18,
+      "type": "AnimaAppLoRA",
+      "title": "LoRA 2",
+      "pos": [
+        450,
+        310
+      ],
+      "size": [
+        360,
+        135
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 26
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null,
+          "label": "LoRA 2"
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null,
+          "label": "LoRA 2 強度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaAppLoRA"
+      },
+      "widgets_values": [
+        "(none)",
+        0.9
+      ]
+    },
+    {
+      "id": 19,
+      "type": "AnimaAppLoRA",
+      "title": "LoRA 3",
+      "pos": [
+        450,
+        510
+      ],
+      "size": [
+        360,
+        135
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 27
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null,
+          "label": "LoRA 3"
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null,
+          "label": "LoRA 3 強度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            28,
+            29
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaAppLoRA"
+      },
+      "widgets_values": [
+        "anima/Skin Texture Detail.safetensors",
+        0.45
+      ]
+    },
+    {
+      "id": 20,
+      "type": "SaveImage",
+      "title": "選択した仕上がり PNG",
+      "pos": [
+        2870,
+        110
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 52,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Anima_App/queue"
+      ]
+    },
+    {
+      "id": 21,
+      "type": "AnimaNegPipToggle",
+      "title": "Anima NegPiP (ON/OFF)",
+      "pos": [
+        30,
+        675
+      ],
+      "size": [
+        360,
+        125
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 35
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 36
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": null,
+          "label": "NegPiP"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            34
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            32,
+            33
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaNegPipToggle"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 22,
+      "type": "AnimaCandidatePlan",
+      "title": "候補設定: 共通プロンプト / カット (空行区切り)",
+      "pos": [
+        930,
+        110
+      ],
+      "size": [
+        455,
+        450
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": [
+            37
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "first_seed",
+          "type": "INT",
+          "links": [
+            38,
+            45
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "candidate_id",
+          "type": "STRING",
+          "links": [
+            46
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "one_image",
+          "type": "INT",
+          "links": [
+            53
+          ],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaCandidatePlan"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, 1girl, detailed anime illustration",
+        "wide shot, walking through a research laboratory, side view, rows of workbenches\n\nclose-up, looking up from a microscope, three-quarter view, soft window light",
+        2,
+        "random",
+        42
+      ]
+    },
+    {
+      "id": 23,
+      "type": "ImageScaleBy",
+      "title": "一覧用サムネイルのみ縮小",
+      "pos": [
+        1920,
+        110
+      ],
+      "size": [
+        395,
+        120
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            40
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "area",
+        0.5
+      ]
+    },
+    {
+      "id": 24,
+      "type": "Batch from Image List",
+      "title": "候補をひとつの一覧に",
+      "pos": [
+        1920,
+        295
+      ],
+      "size": [
+        395,
+        95
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            41
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Batch from Image List"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 25,
+      "type": "Image Filter",
+      "title": "候補一覧: 採用する画像を選んで Send",
+      "pos": [
+        1920,
+        455
+      ],
+      "size": [
+        395,
+        355
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 41
+        },
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "extra1",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 3
+        },
+        {
+          "name": "extra2",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 4
+        },
+        {
+          "name": "extra3",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 5
+        },
+        {
+          "name": "indexes",
+          "type": "STRING",
+          "links": [
+            42
+          ],
+          "slot_index": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Image Filter"
+      },
+      "widgets_values": [
+        900,
+        "send none",
+        "採用する候補を選んで Send / 全て見送るなら Cancel",
+        "",
+        "",
+        "",
+        0,
+        "",
+        1,
+        "ding.mp3",
+        "cad837aa-b2fa-52b8-967f-282ba765dead"
+      ]
+    },
+    {
+      "id": 26,
+      "type": "AnimaReviewSelection",
+      "title": "採用した元latent・プロンプト・seed",
+      "pos": [
+        1920,
+        875
+      ],
+      "size": [
+        395,
+        185
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "indexes",
+          "type": "STRING",
+          "link": 42
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 43
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 44
+        },
+        {
+          "name": "first_seed",
+          "type": "INT",
+          "link": 45
+        },
+        {
+          "name": "candidate_id",
+          "type": "STRING",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            47
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            48
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "second_seed",
+          "type": "INT",
+          "links": [
+            49
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "file_stem",
+          "type": "STRING",
+          "links": [
+            50,
+            52
+          ],
+          "slot_index": 3
+        },
+        {
+          "name": "archive_name",
+          "type": "STRING",
+          "links": [
+            51
+          ],
+          "slot_index": 4
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimaReviewSelection"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      4,
+      4,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      5,
+      0,
+      7,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      3,
+      "LATENT"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      8,
+      3,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      5,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      10,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      15,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      3,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      16,
+      0,
+      6,
+      0,
+      "INT"
+    ],
+    [
+      24,
+      16,
+      1,
+      6,
+      1,
+      "INT"
+    ],
+    [
+      26,
+      17,
+      0,
+      18,
+      0,
+      "MODEL"
+    ],
+    [
+      27,
+      18,
+      0,
+      19,
+      0,
+      "MODEL"
+    ],
+    [
+      28,
+      19,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      29,
+      19,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      30,
+      12,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      32,
+      21,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      33,
+      21,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      34,
+      21,
+      0,
+      17,
+      0,
+      "MODEL"
+    ],
+    [
+      35,
+      1,
+      0,
+      21,
+      0,
+      "MODEL"
+    ],
+    [
+      36,
+      2,
+      0,
+      21,
+      1,
+      "CLIP"
+    ],
+    [
+      37,
+      22,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      38,
+      22,
+      1,
+      7,
+      4,
+      "INT"
+    ],
+    [
+      39,
+      8,
+      0,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      23,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      24,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      42,
+      25,
+      6,
+      26,
+      0,
+      "STRING"
+    ],
+    [
+      43,
+      7,
+      0,
+      26,
+      1,
+      "LATENT"
+    ],
+    [
+      44,
+      4,
+      0,
+      26,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      45,
+      22,
+      1,
+      26,
+      3,
+      "INT"
+    ],
+    [
+      46,
+      22,
+      2,
+      26,
+      4,
+      "STRING"
+    ],
+    [
+      47,
+      26,
+      0,
+      10,
+      0,
+      "LATENT"
+    ],
+    [
+      48,
+      26,
+      1,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      49,
+      26,
+      2,
+      11,
+      4,
+      "INT"
+    ],
+    [
+      50,
+      26,
+      3,
+      13,
+      1,
+      "STRING"
+    ],
+    [
+      51,
+      26,
+      4,
+      13,
+      2,
+      "STRING"
+    ],
+    [
+      52,
+      26,
+      3,
+      20,
+      1,
+      "STRING"
+    ],
+    [
+      53,
+      22,
+      3,
+      6,
+      2,
+      "INT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1. モデル / LoRA / 解像度",
+      "bounding": [
+        0,
+        15,
+        840,
+        1060
+      ],
+      "color": "#39566b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2. カット・候補数 / 1パス目",
+      "bounding": [
+        900,
+        15,
+        925,
+        1060
+      ],
+      "color": "#39566b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3. 候補一覧 / 選択",
+      "bounding": [
+        1890,
+        15,
+        465,
+        1060
+      ],
+      "color": "#39566b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4. 採用分だけアップスケール / 保存",
+      "bounding": [
+        2410,
+        15,
+        900,
+        1060
+      ],
+      "color": "#39566b",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "linearMode": false,
+    "frontendVersion": "1.54.8"
+  },
+  "version": 0.4
+}

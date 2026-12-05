@@ -59,7 +59,7 @@ class NegPipTests(unittest.TestCase):
 
     def test_all_model_passes_and_encoders_use_one_toggle(self):
         paths = list((ROOT / "workflows/graphs").glob("*.json"))
-        self.assertEqual(len(paths), 3)
+        self.assertEqual(len(paths), 4)
         for path in paths:
             with self.subTest(workflow=path.name):
                 graph = json.loads(path.read_text(encoding="utf-8"))

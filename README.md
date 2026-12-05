@@ -9,6 +9,26 @@ On existing volumes only byte-identical NIKKE releases in `Anima Apps/` are remo
 edited and user-created workflows are preserved. Old `INSTALL_ANIMA_APPS=1` settings
 do not reinstall them. Models are downloaded into `/workspace/comfyui/models`.
 
+## 候補を選んで仕上げる（NIKKE・通常グラフ）
+
+Workflows → `anima_candidate_review_hiresfix.json`。全画像を自動で仕上げる従来の
+`anima_negpip_latent_2pass.json` もそのまま使えます。モデル・LoRA・サンプラーの初期値は共通です。
+
+1. **候補設定**の上段にキャラ・衣装などの共通プロンプト、下段にカット別の構図を空行区切りで入力。
+   下段は空でも可。`per_shot` は各カットの候補数（1〜8、全体で最大16枚）。初期値は2カット×2枚。
+2. **実行**は1回。`seed_mode=random` が初期値で、毎回新しいseedから別々の候補を生成します。
+3. 一覧が開いたら採用する画像を複数選択して **Send**。その候補の元latentとpositiveだけが
+   1.5倍のアップスケール・2パス目・PNG/ZIP保存に進みます。1パス目の再抽選やサムネイルの再エンコードはしません。
+   **Cancel** または15分間未選択なら仕上げは0枚。一覧を待っている間はキューを占有するので、グラフを開いたまま操作してください。
+4. 固定して比較するには `seed_mode=fixed`。採用PNGの名前に1パス目のseedが入ります。
+   同じモデル・設定・共通文と対象カットだけで `per_shot=1` にし、その値を `fixed_seed` に入れると同じseedで再試行できます。
+   2パス目は候補のseed + 1（上限で折り返し）です。
+
+選択UIは同梱の [Image Filter](https://github.com/chrisgoringe/cg-image-filter) を使います。
+複数選べない場合はその設定の **Allow multiple images to be selected = Yes** に、
+1枚でも必ず確認する場合は **If all images are identical, autosend one = Off** にしてください。
+追加のモデルや環境変数は不要です。
+
 ## NegPiP at CFG 1
 
 `anima_negpip_basic.json` and `anima_negpip_latent_2pass.json` are ordinary
