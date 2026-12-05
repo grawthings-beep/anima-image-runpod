@@ -1320,6 +1320,30 @@
       "min_bytes": 1048576
     },
     {
+      "name": "Bready Santa Stollen Anima LoRA",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_bready_santa_stollen.safetensors",
+      "path": "models/loras/anima/Bready Santa Stollen - Anima.safetensors",
+      "headers": {
+        "Authorization": "Bearer ${HF_TOKEN}"
+      },
+      "min_bytes": 1048576
+    },
+    {
+      "name": "Quiry Blind Rudolph Anima LoRA",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_quiry_blind_rudolph-Copy1.safetensors",
+      "path": "models/loras/anima/Quiry Blind Rudolph - Anima.safetensors",
+      "headers": {
+        "Authorization": "Bearer ${HF_TOKEN}"
+      },
+      "min_bytes": 1048576
+    },
+    {
       "name": "Leviathan Anima LoRA",
       "enabled": true,
       "required": false,
