@@ -99,7 +99,8 @@ class ManifestTests(unittest.TestCase):
             "anima_cure_white_honoka.safetensors": "models/loras/anima/Cure White Honoka - Anima.safetensors",
             "anima_smile_precure.safetensors": "models/loras/anima/Smile Precure - Anima.safetensors",
             "anima_leviathan.safetensors": "models/loras/anima/Leviathan - Anima.safetensors",
-            "anima_bready_santa_stollen.safetensors": "models/loras/anima/Bready Santa Stollen - Anima.safetensors",
+            "anima_bready_santa_stollen_v3.safetensors": "models/loras/anima/Bready Santa Stollen - Anima v3.safetensors",
+            "anima_maxwell_chief_researcher.safetensors": "models/loras/anima/Maxwell Chief Researcher - Anima.safetensors",
             "anima_quiry_blind_rudolph-Copy1.safetensors": "models/loras/anima/Quiry Blind Rudolph - Anima.safetensors",
             "anima_alice_zzz.safetensors": "models/loras/anima/Alice ZZZ - Anima.safetensors",
             "anima_remielle.safetensors": "models/loras/anima/Remielle - Anima.safetensors",
@@ -195,7 +196,7 @@ class ManifestTests(unittest.TestCase):
                 "Cure White Honoka Anima LoRA",
                 "Smile Precure Anima LoRA",
                 "Leviathan Anima LoRA",
-                "Bready Santa Stollen Anima LoRA",
+                "Bready Santa Stollen Anima LoRA v3",
                 "Quiry Blind Rudolph Anima LoRA",
                 "Remielle Anima LoRA",
                 "Fionie Anima LoRA",
@@ -216,7 +217,7 @@ class ManifestTests(unittest.TestCase):
                 "Cinderella Anima LoRA (trigger: c1nde)",
                 "White Cinderella Anima LoRA (trigger: whitecinderella)",
                 "Mast Romantic Maid Anima LoRA",
-                "Maxwell Anima LoRA (trigger: m4xwell)",
+                "Maxwell Chief Researcher Anima LoRA",
                 "Moran Anima LoRA (trigger: m0ran)",
                 "Laplace Anima LoRA (trigger: l4place)",
                 "Marciana Anima LoRA (trigger: m4rciana)",
@@ -318,6 +319,29 @@ class ManifestTests(unittest.TestCase):
                 model["url"],
                 "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_nayuta.safetensors",
             )
+
+    def test_bready_and_maxwell_replacements_preserve_old_maxwell(self):
+        models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]
+        entries = models + json.loads(ON_DEMAND.read_text(encoding="utf-8"))["models"]
+        paths = {entry["path"] for entry in entries}
+        urls = {entry["url"] for entry in entries}
+        prefix = "https://huggingface.co/uwgm/nikke-loras/resolve/main/"
+        for replacement, original, label in (
+            ("anima_bready_santa_stollen_v3", "anima_bready_santa_stollen", "Bready Santa Stollen"),
+            ("anima_maxwell_chief_researcher", "anima_maxwell", "Maxwell"),
+        ):
+            with self.subTest(replacement=replacement):
+                model = next(m for m in models if m["url"] == f"{prefix}{replacement}.safetensors")
+                legacy = {f"models/loras/anima/{name}.safetensors" for name in (original, f"{label} - Anima")}
+                self.assertEqual(set(model["legacy_paths"]), legacy)
+                self.assertTrue(legacy.isdisjoint(paths))
+                self.assertNotIn(f"{prefix}{original}.safetensors", urls)
+
+        old_maxwell = "models/loras/anima/Old Maxwell - Anima.safetensors"
+        preserved = next(m for m in models if m["path"] == old_maxwell)
+        self.assertTrue(preserved["enabled"])
+        self.assertEqual(preserved["url"], prefix + "anima_oldmaxwell.safetensors")
+        self.assertTrue(all(old_maxwell not in m.get("legacy_paths", []) for m in entries))
 
     def test_rapi_v2_replaces_original_and_preserves_swimsuit_rapi(self):
         models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]

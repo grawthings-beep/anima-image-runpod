@@ -611,17 +611,18 @@
       ]
     },
     {
-      "name": "Maxwell Anima LoRA (trigger: m4xwell)",
+      "name": "Maxwell Chief Researcher Anima LoRA",
       "enabled": true,
       "required": false,
       "method": "curl",
-      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_maxwell.safetensors",
-      "path": "models/loras/anima/Maxwell - Anima.safetensors",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_maxwell_chief_researcher.safetensors",
+      "path": "models/loras/anima/Maxwell Chief Researcher - Anima.safetensors",
       "headers": {
         "Authorization": "Bearer ${HF_TOKEN}"
       },
       "min_bytes": 1048576,
       "legacy_paths": [
+        "models/loras/anima/Maxwell - Anima.safetensors",
         "models/loras/anima/anima_maxwell.safetensors"
       ]
     },
@@ -1320,16 +1321,20 @@
       "min_bytes": 1048576
     },
     {
-      "name": "Bready Santa Stollen Anima LoRA",
+      "name": "Bready Santa Stollen Anima LoRA v3",
       "enabled": true,
       "required": false,
       "method": "curl",
-      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_bready_santa_stollen.safetensors",
-      "path": "models/loras/anima/Bready Santa Stollen - Anima.safetensors",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_bready_santa_stollen_v3.safetensors",
+      "path": "models/loras/anima/Bready Santa Stollen - Anima v3.safetensors",
       "headers": {
         "Authorization": "Bearer ${HF_TOKEN}"
       },
-      "min_bytes": 1048576
+      "min_bytes": 1048576,
+      "legacy_paths": [
+        "models/loras/anima/Bready Santa Stollen - Anima.safetensors",
+        "models/loras/anima/anima_bready_santa_stollen.safetensors"
+      ]
     },
     {
       "name": "Quiry Blind Rudolph Anima LoRA",
