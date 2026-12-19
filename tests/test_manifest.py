@@ -20,6 +20,7 @@ class ManifestTests(unittest.TestCase):
             {
                 "models/diffusion_models/waiANIMA_v10Base10.safetensors",
                 "models/diffusion_models/nova3DCGAM_v10.safetensors",
+                "models/diffusion_models/KPY3DMIXV2.safetensors",
             },
         )
 
@@ -475,7 +476,7 @@ class ManifestTests(unittest.TestCase):
             },
         )
 
-    def test_civitai_style_loras_use_authenticated_signed_url_resolution(self):
+    def test_civitai_downloads_use_authenticated_signed_url_resolution(self):
         models = (
             json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]
             + json.loads(ON_DEMAND.read_text(encoding="utf-8"))["models"]
@@ -483,6 +484,7 @@ class ManifestTests(unittest.TestCase):
         by_path = {model["path"]: model for model in models}
 
         for path in (
+            "models/diffusion_models/KPY3DMIXV2.safetensors",
             "models/loras/anima_style/3D Animated Realistic Style - Anima.safetensors",
             "models/loras/anima_style/Pixel Art - Anima v2.1.safetensors",
         ):
@@ -509,16 +511,20 @@ class ManifestTests(unittest.TestCase):
         )
         self.assertEqual(model["headers"]["Authorization"], "Bearer ${HF_TOKEN}")
 
-    def test_pixel_art_is_the_only_civitai_startup_download(self):
+    def test_civitai_startup_downloads_are_kpy_and_pixel_art(self):
         models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]
         civitai = [
             model for model in models
             if model.get("enabled", True)
             and urlsplit(model["url"]).hostname in ("civitai.com", "civitai.red")
         ]
-        self.assertEqual(len(civitai), 1)
-        pixel = civitai[0]
-        self.assertEqual(pixel["path"], "models/loras/anima_style/Pixel Art - Anima v2.1.safetensors")
+        self.assertEqual(len(civitai), 2)
+        by_path = {model["path"]: model for model in civitai}
+        kpy = by_path["models/diffusion_models/KPY3DMIXV2.safetensors"]
+        self.assertEqual(kpy["url"], "https://civitai.red/api/download/models/3481462?fileId=3388249")
+        self.assertFalse(kpy["required"])
+        self.assertEqual(kpy["sha256"], "3c9ce84837bdcbc514b850fb1c4d05012e40f1619ed1ef34d10903d4edfca3fb")
+        pixel = by_path["models/loras/anima_style/Pixel Art - Anima v2.1.safetensors"]
         self.assertEqual(pixel["url"], "https://civitai.red/api/download/models/2952565?fileId=2831870")
         self.assertFalse(pixel["required"])
         self.assertEqual(pixel["sha256"], "6736b6f754a8b50d6e3c867c6f76c63873cda0ba5457ef40b01f4260ffe40d82")

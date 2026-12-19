@@ -110,7 +110,7 @@ COMFYUI_ARGS=--reserve-vram 3
 
 Keep tokens in RunPod Secrets. Do not paste raw tokens into a public template.
 
-The default manifest downloads WAI-ANIMA, Nova 3D CGAM, and MeMAX 6 Noob v-pred,
+The default manifest downloads WAI-ANIMA, Nova 3D CGAM, KPY 3D FEEL v2.0, and MeMAX 6 Noob v-pred,
 every bundled NIKKE character LoRA, Kotegawa Yui, Orihime Inoue v2, Riruka,
 Kaguya 2D, Yukino S3, Yui Yuigahama S3, Rangiku TYBW, Kaoruko Waguri,
 Kotobuki Hisako v2, Subaru Hoshina, Yoruichi TYBW, Arisu Terui, Emilia, Nayuta v2,
@@ -123,7 +123,7 @@ Qwen Image Union Control, Anima Turbo, Skin Texture Detail, Pixel Art v2.1, Pixe
 Flat Color v3, NTRMix Style b1 v1, Xipa Early 2026 AnimaB v01-1, and Anima LLLite Regional ControlNet exp v3.
 The remaining non-NIKKE character, style, and pose LoRAs stay in the bundled
 on-demand catalog.
-Pixel Art v2.1 downloads at startup and requires `CIVITAI_TOKEN`.
+KPY 3D FEEL v2.0 and Pixel Art v2.1 download at startup only when `CIVITAI_TOKEN` is set.
 The separate Pixel Art r9e3 c4 Anima LoRA is fetched from Hugging Face using
 `HF_TOKEN`.
 Other Civitai-hosted files, including 3D Animated Realistic Style, are downloaded
@@ -169,6 +169,7 @@ Startup downloads:
 /workspace/comfyui/models/controlnet/anima-lllite-regional-exp-v3.safetensors
 /workspace/comfyui/models/diffusion_models/waiANIMA_v10Base10.safetensors
 /workspace/comfyui/models/diffusion_models/nova3DCGAM_v10.safetensors
+/workspace/comfyui/models/diffusion_models/KPY3DMIXV2.safetensors
 /workspace/comfyui/models/checkpoints/MeMax6-noob-vpred.safetensors
 /workspace/comfyui/models/text_encoders/qwen_3_06b_base.safetensors
 /workspace/comfyui/models/vae/qwen_image_vae.safetensors

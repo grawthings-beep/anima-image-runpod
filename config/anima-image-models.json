@@ -42,6 +42,22 @@
       "min_bytes": 1073741824
     },
     {
+      "name": "KPY 3D FEEL [AniMerge] v2.0 Anima checkpoint",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://civitai.red/api/download/models/3481462?fileId=3388249",
+      "path": "models/diffusion_models/KPY3DMIXV2.safetensors",
+      "headers": {
+        "Authorization": "Bearer ${CIVITAI_TOKEN}"
+      },
+      "requires_env": [
+        "CIVITAI_TOKEN"
+      ],
+      "min_bytes": 1073741824,
+      "sha256": "3c9ce84837bdcbc514b850fb1c4d05012e40f1619ed1ef34d10903d4edfca3fb"
+    },
+    {
       "name": "MeMAX 6 Noob v-pred checkpoint",
       "enabled": true,
       "required": false,
