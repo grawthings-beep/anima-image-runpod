@@ -836,6 +836,18 @@
       "min_bytes": 1048576
     },
     {
+      "name": "Dorothy Goddess Dress Anima LoRA",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_dorothy_goddess_dress.safetensors",
+      "path": "models/loras/anima/Dorothy Goddess Dress - Anima.safetensors",
+      "headers": {
+        "Authorization": "Bearer ${HF_TOKEN}"
+      },
+      "min_bytes": 1048576
+    },
+    {
       "name": "Little Mermaid Shell Princess Anima LoRA",
       "enabled": true,
       "required": false,
@@ -1369,6 +1381,18 @@
       "method": "curl",
       "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_quiry_blind_rudolph-Copy1.safetensors",
       "path": "models/loras/anima/Quiry Blind Rudolph - Anima.safetensors",
+      "headers": {
+        "Authorization": "Bearer ${HF_TOKEN}"
+      },
+      "min_bytes": 1048576
+    },
+    {
+      "name": "Quiry Blind Rudolph Anima LoRA v2",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_quiry_blind_rudolph_v2.safetensors",
+      "path": "models/loras/anima/Quiry Blind Rudolph - Anima v2.safetensors",
       "headers": {
         "Authorization": "Bearer ${HF_TOKEN}"
       },

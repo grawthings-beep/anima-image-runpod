@@ -119,7 +119,8 @@ Michinoku Komaro v2, Lillie, Momo, Elesa, Serena, Chisato, Takina, Marin, Marin 
 Ram, Sajuna, Eris S3, Marian Queen, Marian Last Affection 2, Marian Queen 2, Marian Queen 3,
 Scarlet Goddeath, Kisaki, Lion Alleyway, Sora Spring Flight, Alice ZZZ, Remielle, Fionie,
 Miyabi, Sylphie S3, Alice Marchen Dream, Snow White 2, Cure White Honoka, Smile Precure, Leviathan,
-Bready Santa Stollen v3, Maxwell Chief Researcher, Old Maxwell, Quiry Blind Rudolph,
+Bready Santa Stollen v3, Maxwell Chief Researcher, Old Maxwell, Dorothy Goddess Dress,
+Quiry Blind Rudolph, Quiry Blind Rudolph v2,
 Qwen Image Union Control, Anima Turbo, Skin Texture Detail, Pixel Art v2.1, Pixel Art r9e3 c4, 3DCGstyle DAAAA,
 Flat Color v3, NTRMix Style b1 v1, Xipa Early 2026 AnimaB v01-1, and Anima LLLite Regional ControlNet exp v3.
 The remaining non-NIKKE character, style, and pose LoRAs stay in the bundled
@@ -234,6 +235,7 @@ Startup downloads:
 /workspace/comfyui/models/loras/anima/Leviathan - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Bready Santa Stollen - Anima v3.safetensors
 /workspace/comfyui/models/loras/anima/Quiry Blind Rudolph - Anima.safetensors
+/workspace/comfyui/models/loras/anima/Quiry Blind Rudolph - Anima v2.safetensors
 /workspace/comfyui/models/loras/anima/Remielle - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Fionie - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Miyabi - Anima.safetensors
@@ -273,6 +275,7 @@ Startup downloads:
 /workspace/comfyui/models/loras/anima/Little Mermaid - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Arcana Fortune Mate - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Dorothy - Anima.safetensors
+/workspace/comfyui/models/loras/anima/Dorothy Goddess Dress - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Little Mermaid Shell Princess - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Ain - Anima.safetensors
 /workspace/comfyui/models/loras/anima/Bikini Cinderella - Anima.safetensors
