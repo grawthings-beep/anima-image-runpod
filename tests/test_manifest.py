@@ -19,10 +19,28 @@ class ManifestTests(unittest.TestCase):
             {model["path"] for model in diffusion_models},
             {
                 "models/diffusion_models/waiANIMA_v10Base10.safetensors",
+                "models/diffusion_models/anima-aesthetic-v1.1.safetensors",
                 "models/diffusion_models/nova3DCGAM_v10.safetensors",
                 "models/diffusion_models/KPY3DMIXV2.safetensors",
             },
         )
+
+    def test_aesthetic_v11_downloads_from_official_repo_without_credentials(self):
+        models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]
+        path = "models/diffusion_models/anima-aesthetic-v1.1.safetensors"
+        matches = [model for model in models if model["path"] == path]
+        self.assertEqual(len(matches), 1)
+        model = matches[0]
+        self.assertTrue(model["enabled"])
+        self.assertFalse(model["required"])
+        self.assertFalse(model.get("requires_env"))
+        self.assertNotIn("Authorization", model.get("headers", {}))
+        self.assertEqual(
+            model["url"],
+            "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/"
+            "diffusion_models/anima-aesthetic-v1.1.safetensors",
+        )
+        self.assertEqual(model["sha256"], "3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082")
 
     def test_memax_checkpoint_and_3dcg_style_download_to_separate_folders(self):
         models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]

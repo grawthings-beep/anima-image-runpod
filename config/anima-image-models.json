@@ -30,6 +30,16 @@
       ]
     },
     {
+      "name": "Anima Aesthetic v1.1 checkpoint",
+      "enabled": true,
+      "required": false,
+      "method": "curl",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-aesthetic-v1.1.safetensors",
+      "path": "models/diffusion_models/anima-aesthetic-v1.1.safetensors",
+      "min_bytes": 1073741824,
+      "sha256": "3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082"
+    },
+    {
       "name": "Nova 3D CGAM v1.0 Anima checkpoint",
       "enabled": true,
       "required": false,

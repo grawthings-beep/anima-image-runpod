@@ -110,7 +110,8 @@ COMFYUI_ARGS=--reserve-vram 3
 
 Keep tokens in RunPod Secrets. Do not paste raw tokens into a public template.
 
-The default manifest downloads WAI-ANIMA, Nova 3D CGAM, KPY 3D FEEL v2.0, and MeMAX 6 Noob v-pred,
+The default manifest downloads WAI-ANIMA, Anima Aesthetic v1.1, Nova 3D CGAM,
+KPY 3D FEEL v2.0, MeMAX 6 Noob v-pred,
 every bundled NIKKE character LoRA, Kotegawa Yui, Orihime Inoue v2, Riruka,
 Kaguya 2D, Yukino S3, Yui Yuigahama S3, Rangiku TYBW, Kaoruko Waguri,
 Kotobuki Hisako v2, Subaru Hoshina, Yoruichi TYBW, Arisu Terui, Emilia, Nayuta v2,
@@ -168,6 +169,7 @@ Startup downloads:
 ```text
 /workspace/comfyui/models/controlnet/anima-lllite-regional-exp-v3.safetensors
 /workspace/comfyui/models/diffusion_models/waiANIMA_v10Base10.safetensors
+/workspace/comfyui/models/diffusion_models/anima-aesthetic-v1.1.safetensors
 /workspace/comfyui/models/diffusion_models/nova3DCGAM_v10.safetensors
 /workspace/comfyui/models/diffusion_models/KPY3DMIXV2.safetensors
 /workspace/comfyui/models/checkpoints/MeMax6-noob-vpred.safetensors
