@@ -120,7 +120,7 @@ class ManifestTests(unittest.TestCase):
             "anima_leviathan.safetensors": "models/loras/anima/Leviathan - Anima.safetensors",
             "anima_bready_santa_stollen_v3.safetensors": "models/loras/anima/Bready Santa Stollen - Anima v3.safetensors",
             "anima_maxwell_chief_researcher.safetensors": "models/loras/anima/Maxwell Chief Researcher - Anima.safetensors",
-            "anima_dorothy_goddess_dress.safetensors": "models/loras/anima/Dorothy Goddess Dress - Anima.safetensors",
+            "anima_dorothy_goddess_dress2.safetensors": "models/loras/anima/Dorothy Goddess Dress - Anima v2.safetensors",
             "anima_quiry_blind_rudolph-Copy1.safetensors": "models/loras/anima/Quiry Blind Rudolph - Anima.safetensors",
             "anima_quiry_blind_rudolph_v2.safetensors": "models/loras/anima/Quiry Blind Rudolph - Anima v2.safetensors",
             "anima_alice_zzz.safetensors": "models/loras/anima/Alice ZZZ - Anima.safetensors",
@@ -253,7 +253,7 @@ class ManifestTests(unittest.TestCase):
                 "Little Mermaid Anima LoRA (trigger: l1m3rma1d)",
                 "Arcana Fortune Mate Anima LoRA",
                 "Dorothy Anima LoRA",
-                "Dorothy Goddess Dress Anima LoRA",
+                "Dorothy Goddess Dress Anima LoRA v2",
                 "Little Mermaid Shell Princess Anima LoRA",
                 "Ain Anima LoRA (trigger: 41n)",
                 "Bikini Cinderella Anima LoRA (trigger: b1k1c1nde)",
@@ -343,7 +343,7 @@ class ManifestTests(unittest.TestCase):
                 "https://huggingface.co/uwgm/nikke-loras/resolve/main/anima_nayuta.safetensors",
             )
 
-    def test_bready_and_maxwell_replacements_preserve_old_maxwell(self):
+    def test_startup_replacements_preserve_other_character_variants(self):
         models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]
         entries = models + json.loads(ON_DEMAND.read_text(encoding="utf-8"))["models"]
         paths = {entry["path"] for entry in entries}
@@ -352,6 +352,7 @@ class ManifestTests(unittest.TestCase):
         for replacement, original, label in (
             ("anima_bready_santa_stollen_v3", "anima_bready_santa_stollen", "Bready Santa Stollen"),
             ("anima_maxwell_chief_researcher", "anima_maxwell", "Maxwell"),
+            ("anima_dorothy_goddess_dress2", "anima_dorothy_goddess_dress", "Dorothy Goddess Dress"),
         ):
             with self.subTest(replacement=replacement):
                 model = next(m for m in models if m["url"] == f"{prefix}{replacement}.safetensors")
@@ -360,11 +361,13 @@ class ManifestTests(unittest.TestCase):
                 self.assertTrue(legacy.isdisjoint(paths))
                 self.assertNotIn(f"{prefix}{original}.safetensors", urls)
 
-        old_maxwell = "models/loras/anima/Old Maxwell - Anima.safetensors"
-        preserved = next(m for m in models if m["path"] == old_maxwell)
-        self.assertTrue(preserved["enabled"])
-        self.assertEqual(preserved["url"], prefix + "anima_oldmaxwell.safetensors")
-        self.assertTrue(all(old_maxwell not in m.get("legacy_paths", []) for m in entries))
+        for label, source in (("Old Maxwell", "anima_oldmaxwell"), ("Dorothy", "anima_dorothy")):
+            with self.subTest(preserved=label):
+                path = f"models/loras/anima/{label} - Anima.safetensors"
+                preserved = next(m for m in models if m["path"] == path)
+                self.assertTrue(preserved["enabled"])
+                self.assertEqual(preserved["url"], f"{prefix}{source}.safetensors")
+                self.assertTrue(all(path not in m.get("legacy_paths", []) for m in entries))
 
     def test_rapi_v2_replaces_original_and_preserves_swimsuit_rapi(self):
         models = json.loads(MANIFEST.read_text(encoding="utf-8"))["models"]
